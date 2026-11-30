@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseFen, type Color } from '../../../src/shared/chess/index.js';
 import {
   parseUciSearchOutput,
@@ -16,27 +17,41 @@ interface StockfishInstance {
 }
 
 type LiteSingleFactory = () => StockfishInstance;
-type StockfishFactory = (flavor: string, onMessage: (line: string) => void) => StockfishInstance;
+
+function resolveLiteSingleEnginePath(): string | null {
+  const candidates: string[] = [];
+  try {
+    const currentDir = path.dirname(fileURLToPath(import.meta.url));
+    candidates.push(
+      path.resolve(currentDir, '../server/stockfish-lite/stockfish-19-lite-single.cjs'),
+      path.resolve(currentDir, '../../stockfish-lite/stockfish-19-lite-single.cjs'),
+    );
+  } catch {
+    // Ignore fileURLToPath errors in non-file environments
+  }
+  candidates.push(
+    path.join(process.cwd(), 'server', 'stockfish-lite', 'stockfish-19-lite-single.cjs'),
+    path.join(process.cwd(), 'node_modules', 'stockfish', 'bin', 'stockfish-19-lite-single.js'),
+  );
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate)) {
+      return candidate;
+    }
+  }
+  return null;
+}
 
 function loadLiteSingleStockfish(onMessage: (line: string) => void): StockfishInstance {
-  const anchorPkg = path.join(process.cwd(), 'package.json');
-  const req = createRequire(anchorPkg);
-  const liteSinglePath = path.join(
-    process.cwd(),
-    'node_modules',
-    'stockfish',
-    'bin',
-    'stockfish-19-lite-single.js',
-  );
-  if (fs.existsSync(liteSinglePath)) {
-    const createEngine = req(liteSinglePath) as LiteSingleFactory;
-    const sf = createEngine();
-    sf.listener = onMessage;
-    return sf;
+  const enginePath = resolveLiteSingleEnginePath();
+  if (!enginePath) {
+    throw new Error('Không tìm thấy tệp Stockfish WASM lite-single');
   }
-  const pkgName = ['stock', 'fish'].join('');
-  const factory = req(pkgName) as StockfishFactory;
-  return factory('lite-single', onMessage);
+  const req = createRequire(import.meta.url);
+  const createEngine = req(enginePath) as LiteSingleFactory;
+  const sf = createEngine();
+  sf.listener = onMessage;
+  return sf;
 }
 
 class StockfishRunner {

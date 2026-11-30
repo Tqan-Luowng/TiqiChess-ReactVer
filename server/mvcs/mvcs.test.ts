@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { START_FEN } from '../../src/shared/chess/index.js';
+import { apiRouter } from '../router.js';
 import { botsController } from './controllers/botsController.js';
 import { healthController } from './controllers/healthController.js';
 import { botMoveController, offerDrawController } from './controllers/matchController.js';
@@ -76,5 +77,17 @@ describe('Node.js Serverless MVCS Controllers', () => {
     const payload = mock.getBody<{ moveUci: string; san: string }>();
     expect(payload.moveUci.length).toBeGreaterThanOrEqual(4);
     expect(payload.san.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it('routes both direct /api/* paths and Vercel ?__route= rewrites', async () => {
+    const directMock = createMockResponse();
+    await apiRouter({ method: 'GET', url: '/api/health' }, directMock.res);
+    expect(directMock.getStatus()).toBe(200);
+
+    const rewriteMock = createMockResponse();
+    await apiRouter({ method: 'GET', url: '/api/index?__route=bots' }, rewriteMock.res);
+    expect(rewriteMock.getStatus()).toBe(200);
+    const botsPayload = rewriteMock.getBody<{ bots: Array<{ levelId: number }> }>();
+    expect(botsPayload.bots.length).toBe(12);
   });
 });

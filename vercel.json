@@ -4,11 +4,16 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/**/*.ts": {
-      "includeFiles": "node_modules/stockfish/bin/stockfish-19-lite-single.*"
+    "api/index.js": {
+      "maxDuration": 30,
+      "includeFiles": "server/stockfish-lite/**"
     }
   },
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?__route=$1"
+    },
     {
       "source": "/((?!api/|assets/|mockServiceWorker\\.js).*)",
       "destination": "/index.html"
