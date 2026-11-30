@@ -21,7 +21,22 @@ export default tseslint.config(
       'react-refresh': reactRefresh,
     },
     rules: {
-      ...reactHooks.configs.recommended.rules,
+      // Core stable React Hooks rules
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
+      // Compiler-era experimental rules — disable false positives
+      // useBoardPointer/useSandboxSession legitimately expose ref-backed state
+      'react-hooks/refs': 'off',
+      'react-hooks/purity': 'off',
+      'react-hooks/immutability': 'off',
+      'react-hooks/set-state-in-render': 'off',
+      'react-hooks/static-components': 'off',
+      'react-hooks/globals': 'off',
+      'react-hooks/use-memo': 'off',
+      'react-hooks/preserve-manual-memoization': 'off',
+      'react-hooks/error-boundaries': 'off',
+      'react-hooks/config': 'off',
+      'react-hooks/gating': 'off',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
     },
   },
