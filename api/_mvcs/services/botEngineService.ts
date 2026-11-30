@@ -12,20 +12,20 @@ import {
   toSan,
   type Move,
   type Position,
-} from '../../../src/shared/chess/index.ts';
-import { continuationsAtFen } from '../../../src/shared/analysis/openingBook.ts';
+} from '../../../src/shared/chess/index.js';
+import { continuationsAtFen } from '../../../src/shared/analysis/openingBook.js';
 import {
   BOT_LEVEL_CATALOG,
   findAdvancedProfile,
   findBotLevelById,
   type AdvancedBotProfile,
-} from '../../../src/shared/bots/botCatalog.ts';
+} from '../../../src/shared/bots/botCatalog.js';
 import {
   effectiveCpForPerspective,
   mateInForPerspective,
   type CandidateLine,
-} from '../models/evaluation.ts';
-import { stockfishRunner } from './stockfishRunner.ts';
+} from '../models/evaluation.js';
+import { stockfishRunner } from './stockfishRunner.js';
 
 function isUnprovokedEarlyKingWalk(posBefore: Position, move: Move, plyCount: number): boolean {
   if (move.flag === 'CASTLE_KING_SIDE' || move.flag === 'CASTLE_QUEEN_SIDE' || plyCount >= 24) {

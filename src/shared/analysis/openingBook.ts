@@ -1,4 +1,4 @@
-import { Game, START_FEN, type PlayedMove } from '../chess/index.ts';
+import { Game, START_FEN, type PlayedMove } from '../chess/index.js';
 
 export interface OpeningContinuation {
   readonly moveSan: string;

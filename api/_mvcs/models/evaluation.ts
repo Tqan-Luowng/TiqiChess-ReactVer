@@ -1,5 +1,5 @@
-import { expectedPointsFromCp, clamp } from '../../../src/shared/analysis/accuracyCalculator.ts';
-import type { Color } from '../../../src/shared/chess/index.ts';
+import { expectedPointsFromCp, clamp } from '../../../src/shared/analysis/accuracyCalculator.js';
+import type { Color } from '../../../src/shared/chess/index.js';
 
 export const MATE_EQUIVALENT_CP = 10_000;
 

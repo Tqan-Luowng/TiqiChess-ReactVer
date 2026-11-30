@@ -7,8 +7,8 @@ import {
   toSan,
   type Move,
   type Position,
-} from '../chess/index.ts';
-import type { SandboxStep } from './types.ts';
+} from '../chess/index.js';
+import type { SandboxStep } from './types.js';
 
 export class SandboxExplorer {
   private anchorFen = START_FEN;

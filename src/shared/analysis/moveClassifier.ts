@@ -1,5 +1,5 @@
-import { expectedPointsFromCp, expectedPointsLoss } from './accuracyCalculator.ts';
-import type { MoveClassificationCode } from './types.ts';
+import { expectedPointsFromCp, expectedPointsLoss } from './accuracyCalculator.js';
+import type { MoveClassificationCode } from './types.js';
 
 export const GREAT_SECOND_LINE_GAP_EP = 0.1;
 export const BRILLIANT_MAX_EP_LOSS = 0.02;

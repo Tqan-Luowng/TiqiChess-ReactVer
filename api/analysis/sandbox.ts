@@ -1,6 +1,4 @@
-import { sandboxAnalysisController } from '../_mvcs/controllers/analysisController.ts';
-import type { ServerlessRequest, ServerlessResponse } from '../_mvcs/utils/http.ts';
+import { sandboxAnalysisController } from '../_mvcs/controllers/analysisController.js';
+import { withServerlessHandler } from '../_mvcs/utils/http.js';
 
-export default function handler(req: ServerlessRequest, res: ServerlessResponse) {
-  return sandboxAnalysisController(req, res);
-}
+export default withServerlessHandler(sandboxAnalysisController);

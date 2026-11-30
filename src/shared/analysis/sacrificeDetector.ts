@@ -6,7 +6,7 @@ import {
   type Color,
   type Move,
   type Position,
-} from '../chess/index.ts';
+} from '../chess/index.js';
 
 function maxImmediateCaptureGain(
   posAfter: Position,

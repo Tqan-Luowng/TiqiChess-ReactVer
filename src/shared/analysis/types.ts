@@ -5,7 +5,7 @@ import {
   type Move,
   type PlayedMove,
   type Position,
-} from '../chess/index.ts';
+} from '../chess/index.js';
 
 export type MoveClassificationCode =
   | 'BRILLIANT'

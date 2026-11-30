@@ -1,14 +1,14 @@
 import type { IncomingMessage } from 'node:http';
-import { BotMoveRequestSchema, OfferDrawRequestSchema } from '../models/schemas.ts';
-import { evaluateDrawOffer } from '../services/analysisService.ts';
-import { computeBotMove } from '../services/botEngineService.ts';
+import { BotMoveRequestSchema, OfferDrawRequestSchema } from '../models/schemas.js';
+import { evaluateDrawOffer } from '../services/analysisService.js';
+import { computeBotMove } from '../services/botEngineService.js';
 import {
   handleCorsAndMethod,
   parseValidatedBody,
   sendError,
   type ServerlessRequest,
   type ServerlessResponse,
-} from '../utils/http.ts';
+} from '../utils/http.js';
 
 export async function botMoveController(
   req: IncomingMessage | ServerlessRequest,

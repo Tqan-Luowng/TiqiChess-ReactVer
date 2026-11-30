@@ -1,6 +1,4 @@
-import { botMoveController } from '../_mvcs/controllers/matchController.ts';
-import type { ServerlessRequest, ServerlessResponse } from '../_mvcs/utils/http.ts';
+import { botMoveController } from '../_mvcs/controllers/matchController.js';
+import { withServerlessHandler } from '../_mvcs/utils/http.js';
 
-export default function handler(req: ServerlessRequest, res: ServerlessResponse) {
-  return botMoveController(req, res);
-}
+export default withServerlessHandler(botMoveController);

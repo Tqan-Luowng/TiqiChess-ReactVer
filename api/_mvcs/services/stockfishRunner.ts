@@ -1,11 +1,13 @@
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { parseFen, type Color } from '../../../src/shared/chess/index.ts';
+import path from 'node:path';
+import { parseFen, type Color } from '../../../src/shared/chess/index.js';
 import {
   parseUciSearchOutput,
   type EngineEvaluation,
   type SearchLimit,
-} from '../models/evaluation.ts';
-import { evaluateHeuristic } from './heuristicEngine.ts';
+} from '../models/evaluation.js';
+import { evaluateHeuristic } from './heuristicEngine.js';
 
 interface StockfishInstance {
   listener?: (line: string) => void;
@@ -13,7 +15,29 @@ interface StockfishInstance {
   terminate?: () => void;
 }
 
+type LiteSingleFactory = () => StockfishInstance;
 type StockfishFactory = (flavor: string, onMessage: (line: string) => void) => StockfishInstance;
+
+function loadLiteSingleStockfish(onMessage: (line: string) => void): StockfishInstance {
+  const anchorPkg = path.join(process.cwd(), 'package.json');
+  const req = createRequire(anchorPkg);
+  const liteSinglePath = path.join(
+    process.cwd(),
+    'node_modules',
+    'stockfish',
+    'bin',
+    'stockfish-19-lite-single.js',
+  );
+  if (fs.existsSync(liteSinglePath)) {
+    const createEngine = req(liteSinglePath) as LiteSingleFactory;
+    const sf = createEngine();
+    sf.listener = onMessage;
+    return sf;
+  }
+  const pkgName = ['stock', 'fish'].join('');
+  const factory = req(pkgName) as StockfishFactory;
+  return factory('lite-single', onMessage);
+}
 
 class StockfishRunner {
   private instance: StockfishInstance | null = null;
@@ -30,9 +54,7 @@ class StockfishRunner {
 
     this.initPromise = (async () => {
       try {
-        const req = createRequire(import.meta.url);
-        const factory = req('stockfish') as StockfishFactory;
-        const sf = factory('lite-single', (line: string) => {
+        const sf = loadLiteSingleStockfish((line: string) => {
           const waiters = [...this.lineWaiters];
           for (const w of waiters) w(line);
         });

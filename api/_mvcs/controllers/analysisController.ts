@@ -3,19 +3,19 @@ import {
   FullReviewRequestSchema,
   LiveMoveRequestSchema,
   SandboxAnalysisRequestSchema,
-} from '../models/schemas.ts';
+} from '../models/schemas.js';
 import {
   analyzeFullReview,
   analyzeSandboxPosition,
   evaluateLiveMove,
-} from '../services/analysisService.ts';
+} from '../services/analysisService.js';
 import {
   handleCorsAndMethod,
   parseValidatedBody,
   sendError,
   type ServerlessRequest,
   type ServerlessResponse,
-} from '../utils/http.ts';
+} from '../utils/http.js';
 
 export async function liveMoveController(
   req: IncomingMessage | ServerlessRequest,

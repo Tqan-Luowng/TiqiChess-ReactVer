@@ -1,7 +1,7 @@
-import { generateLegalMoves } from './moveGenerator.ts';
-import type { Position } from './position.ts';
-import { fileChar, fileOf, rankChar, rankOf, toAlgebraic } from './square.ts';
-import { PIECE_SAN_SYMBOL, getPieceInfo, isCaptureMove, type Move } from './types.ts';
+import { generateLegalMoves } from './moveGenerator.js';
+import type { Position } from './position.js';
+import { fileChar, fileOf, rankChar, rankOf, toAlgebraic } from './square.js';
+import { PIECE_SAN_SYMBOL, getPieceInfo, isCaptureMove, type Move } from './types.js';
 
 export function toSan(posBefore: Position, move: Move, precomputedLegal?: Move[]): string {
   const legalMoves = precomputedLegal ?? generateLegalMoves(posBefore);

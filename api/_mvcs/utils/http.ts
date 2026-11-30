@@ -89,6 +89,31 @@ export async function parseValidatedBody<T>(
   }
 }
 
+export function withServerlessHandler(
+  controller: (req: IncomingMessage | ServerlessRequest, res: ServerlessResponse) => Promise<void>,
+) {
+  return async function handler(
+    req: IncomingMessage | ServerlessRequest,
+    res: ServerResponse | ServerlessResponse,
+  ): Promise<void> {
+    const safeRes =
+      typeof (res as ServerlessResponse).status === 'function' &&
+      typeof (res as ServerlessResponse).json === 'function'
+        ? (res as ServerlessResponse)
+        : createNodeResponseAdapter(res as ServerResponse);
+    try {
+      await controller(req, safeRes);
+    } catch (err) {
+      sendError(
+        safeRes,
+        500,
+        'INTERNAL_ERROR',
+        err instanceof Error ? err.message : 'Internal Server Error',
+      );
+    }
+  };
+}
+
 export function handleCorsAndMethod(
   req: { method?: string },
   res: ServerlessResponse,

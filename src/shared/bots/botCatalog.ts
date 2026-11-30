@@ -1,4 +1,4 @@
-import type { PieceType } from '../chess/index.ts';
+import type { PieceType } from '../chess/index.js';
 
 export type BotGroup = 'CLASSIC' | 'UPGRADED' | 'FALLBACK';
 

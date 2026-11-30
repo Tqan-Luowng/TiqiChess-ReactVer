@@ -9,9 +9,9 @@ import {
   type Color,
   type Move,
   type Position,
-} from '../../../src/shared/chess/index.ts';
-import { expectedPointsFromCp } from '../../../src/shared/analysis/accuracyCalculator.ts';
-import { MATE_EQUIVALENT_CP, type CandidateLine, type EngineEvaluation } from '../models/evaluation.ts';
+} from '../../../src/shared/chess/index.js';
+import { expectedPointsFromCp } from '../../../src/shared/analysis/accuracyCalculator.js';
+import { MATE_EQUIVALENT_CP, type CandidateLine, type EngineEvaluation } from '../models/evaluation.js';
 
 function centerProximityScore(sq: number, mover: Color): number {
   const f = fileOf(sq);

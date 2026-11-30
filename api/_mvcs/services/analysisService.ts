@@ -11,18 +11,18 @@ import {
   type Color,
   type PlayedMove,
   type Position,
-} from '../../../src/shared/chess/index.ts';
+} from '../../../src/shared/chess/index.js';
 import {
   expectedPointsLoss,
   gameAccuracyCaps2,
   moveAccuracyFromEpLoss,
   winPercentFromCp,
   clamp,
-} from '../../../src/shared/analysis/accuracyCalculator.ts';
-import { classifyMoveV2 } from '../../../src/shared/analysis/moveClassifier.ts';
-import { lookupOpening } from '../../../src/shared/analysis/openingBook.ts';
-import { extractControlDelta } from '../../../src/shared/analysis/positionInsights.ts';
-import { isMaterialSacrifice } from '../../../src/shared/analysis/sacrificeDetector.ts';
+} from '../../../src/shared/analysis/accuracyCalculator.js';
+import { classifyMoveV2 } from '../../../src/shared/analysis/moveClassifier.js';
+import { lookupOpening } from '../../../src/shared/analysis/openingBook.js';
+import { extractControlDelta } from '../../../src/shared/analysis/positionInsights.js';
+import { isMaterialSacrifice } from '../../../src/shared/analysis/sacrificeDetector.js';
 import {
   MOVE_CLASSIFICATION_META,
   createEmptyClassificationCounts,
@@ -32,7 +32,7 @@ import {
   type MoveClassificationCode,
   type PvLineDto,
   type SandboxAnalysisDto,
-} from '../../../src/shared/analysis/types.ts';
+} from '../../../src/shared/analysis/types.js';
 import {
   MATE_EQUIVALENT_CP,
   effectiveCpForPerspective,
@@ -40,13 +40,13 @@ import {
   mateInForPerspective,
   secondExpectedPointsForPerspective,
   type EngineEvaluation,
-} from '../models/evaluation.ts';
+} from '../models/evaluation.js';
 import type {
   FullReviewRequest,
   LiveMoveRequest,
   SandboxAnalysisRequest,
-} from '../models/schemas.ts';
-import { stockfishRunner } from './stockfishRunner.ts';
+} from '../models/schemas.js';
+import { stockfishRunner } from './stockfishRunner.js';
 
 const MAX_CACHE = 180;
 const sandboxEvalCache = new Map<string, { evaluation: EngineEvaluation; usedStockfish: boolean }>();

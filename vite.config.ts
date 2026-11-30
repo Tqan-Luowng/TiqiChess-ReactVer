@@ -2,15 +2,15 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { type Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { botsController } from './api/_mvcs/controllers/botsController.ts';
-import { healthController } from './api/_mvcs/controllers/healthController.ts';
-import { botMoveController, offerDrawController } from './api/_mvcs/controllers/matchController.ts';
+import { botsController } from './api/_mvcs/controllers/botsController.js';
+import { healthController } from './api/_mvcs/controllers/healthController.js';
+import { botMoveController, offerDrawController } from './api/_mvcs/controllers/matchController.js';
 import {
   fullReviewController,
   liveMoveController,
   sandboxAnalysisController,
-} from './api/_mvcs/controllers/analysisController.ts';
-import { createNodeResponseAdapter } from './api/_mvcs/utils/http.ts';
+} from './api/_mvcs/controllers/analysisController.js';
+import { createNodeResponseAdapter } from './api/_mvcs/utils/http.js';
 
 function serverlessMvcsDevPlugin(): Plugin {
   return {

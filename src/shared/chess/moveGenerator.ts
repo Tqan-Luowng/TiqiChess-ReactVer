@@ -4,9 +4,9 @@ import {
   CASTLE_WHITE_KING,
   CASTLE_WHITE_QUEEN,
   type Position,
-} from './position.ts';
-import { fileOf, moveToUci, rankOf, squareIndex } from './square.ts';
-import { PROMOTION_TYPES, getPieceInfo, oppositeColor, type Color, type Move } from './types.ts';
+} from './position.js';
+import { fileOf, moveToUci, rankOf, squareIndex } from './square.js';
+import { PROMOTION_TYPES, getPieceInfo, oppositeColor, type Color, type Move } from './types.js';
 
 const KNIGHT_DELTAS: readonly [number, number][] = [
   [-2, -1],

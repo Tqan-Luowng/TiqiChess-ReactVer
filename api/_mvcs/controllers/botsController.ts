@@ -1,6 +1,6 @@
 import type { IncomingMessage } from 'node:http';
-import { listAvailableBots } from '../services/botEngineService.ts';
-import { handleCorsAndMethod, type ServerlessRequest, type ServerlessResponse } from '../utils/http.ts';
+import { listAvailableBots } from '../services/botEngineService.js';
+import { handleCorsAndMethod, type ServerlessRequest, type ServerlessResponse } from '../utils/http.js';
 
 export async function botsController(
   req: IncomingMessage | ServerlessRequest,

@@ -8,7 +8,7 @@ import {
   fromAlgebraic,
   isLightSquare,
   toAlgebraic,
-} from './square.ts';
+} from './square.js';
 import {
   getPieceInfo,
   isValidPieceFenChar,
@@ -17,8 +17,8 @@ import {
   type Color,
   type Move,
   type PieceCode,
-} from './types.ts';
-import { Zobrist } from './zobrist.ts';
+} from './types.js';
+import { Zobrist } from './zobrist.js';
 
 export const START_FEN = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 

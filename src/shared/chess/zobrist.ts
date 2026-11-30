@@ -1,4 +1,4 @@
-import { getPieceInfo, type PieceCode } from './types.ts';
+import { getPieceInfo, type PieceCode } from './types.js';
 
 const MASK_64 = (1n << 64n) - 1n;
 

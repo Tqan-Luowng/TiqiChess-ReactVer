@@ -6,13 +6,13 @@ import {
   exportPgn,
   parseFen,
   perft,
-} from './index.ts';
+} from './index.js';
 import {
   classifyFromCp,
   gameAccuracyCaps2,
   inspectGameOpening,
   moveAccuracyFromEpLoss,
-} from '../analysis/index.ts';
+} from '../analysis/index.js';
 
 describe('TiqiChess Core Perft & Rules', () => {
   it('matches standard Perft counts from initial position (depth 1..3)', () => {

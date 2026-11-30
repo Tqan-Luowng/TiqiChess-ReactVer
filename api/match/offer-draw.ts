@@ -1,6 +1,4 @@
-import { offerDrawController } from '../_mvcs/controllers/matchController.ts';
-import type { ServerlessRequest, ServerlessResponse } from '../_mvcs/utils/http.ts';
+import { offerDrawController } from '../_mvcs/controllers/matchController.js';
+import { withServerlessHandler } from '../_mvcs/utils/http.js';
 
-export default function handler(req: ServerlessRequest, res: ServerlessResponse) {
-  return offerDrawController(req, res);
-}
+export default withServerlessHandler(offerDrawController);

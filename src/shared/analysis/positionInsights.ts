@@ -12,7 +12,7 @@ import {
   type Move,
   type PieceCode,
   type Position,
-} from '../chess/index.ts';
+} from '../chess/index.js';
 
 const KNIGHT_DELTAS: readonly [number, number][] = [
   [-2, -1],

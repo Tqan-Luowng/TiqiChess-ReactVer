@@ -1,5 +1,5 @@
-import { START_FEN } from './position.ts';
-import { GAME_RESULT_PGN, type GameResult, type PlayedMove, type Termination } from './types.ts';
+import { START_FEN } from './position.js';
+import { GAME_RESULT_PGN, type GameResult, type PlayedMove, type Termination } from './types.js';
 
 function escapePgnValue(value: string): string {
   return value.replaceAll('\\', '\\\\').replaceAll('"', '\\"');

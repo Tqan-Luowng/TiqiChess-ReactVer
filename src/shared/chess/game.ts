@@ -1,7 +1,7 @@
-import { findLegalMoveByUci, generateLegalMoves, generateLegalMovesFrom } from './moveGenerator.ts';
-import { Position, START_FEN, parseFen } from './position.ts';
-import { parseSan, toSan } from './san.ts';
-import { fileOf, moveToUci, rankOf } from './square.ts';
+import { findLegalMoveByUci, generateLegalMoves, generateLegalMovesFrom } from './moveGenerator.js';
+import { Position, START_FEN, parseFen } from './position.js';
+import { parseSan, toSan } from './san.js';
+import { fileOf, moveToUci, rankOf } from './square.js';
 import {
   castleSideOf,
   type Color,
@@ -9,7 +9,7 @@ import {
   type Move,
   type PlayedMove,
   type Termination,
-} from './types.ts';
+} from './types.js';
 
 export class Game {
   private readonly startFen: string;

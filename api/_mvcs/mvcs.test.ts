@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { START_FEN } from '../../src/shared/chess/index.ts';
-import { botsController } from './controllers/botsController.ts';
-import { healthController } from './controllers/healthController.ts';
-import { botMoveController, offerDrawController } from './controllers/matchController.ts';
-import type { ServerlessResponse } from './utils/http.ts';
+import { START_FEN } from '../../src/shared/chess/index.js';
+import { botsController } from './controllers/botsController.js';
+import { healthController } from './controllers/healthController.js';
+import { botMoveController, offerDrawController } from './controllers/matchController.js';
+import type { ServerlessResponse } from './utils/http.js';
 
 function createMockResponse() {
   let statusCode = 200;

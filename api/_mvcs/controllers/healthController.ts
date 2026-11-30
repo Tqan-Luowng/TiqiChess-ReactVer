@@ -1,6 +1,6 @@
 import type { IncomingMessage } from 'node:http';
-import { stockfishRunner } from '../services/stockfishRunner.ts';
-import { handleCorsAndMethod, type ServerlessRequest, type ServerlessResponse } from '../utils/http.ts';
+import { stockfishRunner } from '../services/stockfishRunner.js';
+import { handleCorsAndMethod, type ServerlessRequest, type ServerlessResponse } from '../utils/http.js';
 
 export async function healthController(
   req: IncomingMessage | ServerlessRequest,

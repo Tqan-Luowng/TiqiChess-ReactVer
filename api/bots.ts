@@ -1,6 +1,4 @@
-import { botsController } from './_mvcs/controllers/botsController.ts';
-import type { ServerlessRequest, ServerlessResponse } from './_mvcs/utils/http.ts';
+import { botsController } from './_mvcs/controllers/botsController.js';
+import { withServerlessHandler } from './_mvcs/utils/http.js';
 
-export default function handler(req: ServerlessRequest, res: ServerlessResponse) {
-  return botsController(req, res);
-}
+export default withServerlessHandler(botsController);

@@ -1,4 +1,4 @@
-import type { Move } from './types.ts';
+import type { Move } from './types.js';
 
 export const SQUARE_A1 = 0;
 export const SQUARE_E1 = 4;
