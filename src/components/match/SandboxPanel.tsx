@@ -1,14 +1,7 @@
-import {
-  ArrowLeft,
-  ChevronLeft,
-  ChevronRight,
-  Play,
-  SkipBack,
-  Square as StopIcon,
-  Undo2,
-} from 'lucide-react';
+import { ArrowLeft, ChevronLeft, ChevronRight, SkipBack, Square as StopIcon, Undo2 } from 'lucide-react';
 import type { SandboxAnalysisDto } from '../../shared/analysis/index.ts';
-import { EmptyState, ErrorState, LoadingState } from '../ui/StateNotice.tsx';
+import { ErrorState, LoadingState } from '../ui/StateNotice.tsx';
+import { SandboxLineList } from './SandboxLineList.tsx';
 
 interface SandboxPanelProps {
   anchorLabel: string;
@@ -58,9 +51,7 @@ export function SandboxPanel({
   return (
     <div className="flex flex-col gap-3">
       <div className="rounded-lg border border-[#4da6e8]/45 bg-[#121b24] p-3">
-        <p className="text-[11px] font-bold tracking-wide text-[#8ec5eb]">
-          CHẾ ĐỘ THỬ BIẾN · STOCKFISH 19
-        </p>
+        <p className="text-[11px] font-bold tracking-wide text-[#8ec5eb]">CHẾ ĐỘ THỬ BIẾN · STOCKFISH 19</p>
         <p className="mt-1 text-xs font-semibold text-[#f3efe6]">{anchorLabel}</p>
         <p className="mt-0.5 text-[11px] text-[#9b9384]">
           Tự do đi cả quân Trắng & Đen — không ảnh hưởng ván đấu thật.
@@ -118,10 +109,7 @@ export function SandboxPanel({
               {analysis.evalBadge}
             </span>
             <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#2f2a23]">
-              <div
-                className="h-full bg-[#f3efe6] transition-all duration-300"
-                style={{ width: `${whitePct}%` }}
-              />
+              <div className="h-full bg-[#f3efe6] transition-all duration-300" style={{ width: `${whitePct}%` }} />
             </div>
             {isPlayingPv && (
               <button
@@ -139,50 +127,13 @@ export function SandboxPanel({
         </div>
       )}
 
-      {analysis && analysis.lines.length === 0 && !isAnalyzing && (
-        <EmptyState
-          title="Không còn biến tiếp theo"
-          description="Thế cờ giả định đã kết thúc. Bấm Lùi để thử nhánh khác."
+      {analysis && (
+        <SandboxLineList
+          lines={analysis.lines}
+          isAnalyzing={isAnalyzing}
+          onPlayPv={onPlayPv}
+          onApplyUci={onApplyUci}
         />
-      )}
-
-      {analysis && analysis.lines.length > 0 && (
-        <div className="flex max-h-56 flex-col gap-2 overflow-y-auto pr-1">
-          {analysis.lines.map((line) => (
-            <div
-              key={line.rank}
-              className="rounded-lg border border-[#f3efe6]/10 bg-[#151310] p-2.5"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-notation rounded bg-[#201d19] px-1.5 py-0.5 text-[11px] font-bold text-[#8ec5eb]">
-                    #{line.rank}
-                  </span>
-                  <span className="font-notation rounded border border-[#d49b38]/35 bg-[#241e14] px-1.5 py-0.5 text-[11px] font-bold text-[#e8be6c]">
-                    {line.evalBadge}
-                  </span>
-                </div>
-                <div className="flex gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => onPlayPv(line.uciMoves)}
-                    className="inline-flex min-h-9 items-center gap-1 rounded border border-[#f3efe6]/15 bg-[#201d19] px-2 text-[11px] font-semibold text-[#8de4b5]"
-                  >
-                    <Play className="h-3 w-3" /> Xem
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => onApplyUci(line.firstMoveUci)}
-                    className="inline-flex min-h-9 items-center gap-1 rounded border border-[#f3efe6]/15 bg-[#201d19] px-2 text-[11px] font-semibold text-[#8ec5eb]"
-                  >
-                    Đi thử
-                  </button>
-                </div>
-              </div>
-              <p className="font-notation mt-1.5 text-xs text-[#e7e1d5]">{line.formattedLine}</p>
-            </div>
-          ))}
-        </div>
       )}
 
       <button

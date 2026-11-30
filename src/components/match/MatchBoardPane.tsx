@@ -5,6 +5,7 @@ import { MOVE_CLASSIFICATION_META } from '../../shared/analysis/index.ts';
 import { tryFromAlgebraic } from '../../shared/chess/index.ts';
 import type { EngineArrow } from '../board/BoardAnnotationsOverlay.tsx';
 import { ChessBoard } from '../board/ChessBoard.tsx';
+import { buildTopEngineArrows } from '../board/engineArrows.ts';
 import { PlayerStrip } from './PlayerStrip.tsx';
 import { computePlayerStrips } from './matchHelpers.ts';
 
@@ -20,17 +21,8 @@ export function MatchBoardPane({ controller, settings }: MatchBoardPaneProps) {
 
   const boardArrows = useMemo<EngineArrow[]>(() => {
     if (pvPlayback.isPlaying) return [];
-    if (sandbox.active && sandbox.analysis?.lines.length) {
-      const arrows: EngineArrow[] = [];
-      const l1 = sandbox.analysis.lines[0];
-      const l2 = sandbox.analysis.lines[1];
-      const f1 = l1 ? tryFromAlgebraic(l1.firstFrom) : null;
-      const t1 = l1 ? tryFromAlgebraic(l1.firstTo) : null;
-      if (f1 !== null && t1 !== null) arrows.push({ from: f1, to: t1, color: '#27c278' });
-      const f2 = l2 ? tryFromAlgebraic(l2.firstFrom) : null;
-      const t2 = l2 ? tryFromAlgebraic(l2.firstTo) : null;
-      if (f2 !== null && t2 !== null) arrows.push({ from: f2, to: t2, color: '#4da6e8', dashed: true });
-      return arrows;
+    if (sandbox.active) {
+      return buildTopEngineArrows(sandbox.analysis?.lines, false);
     }
     if (!sandbox.active && controller.openingArrow) {
       const f = tryFromAlgebraic(controller.openingArrow.from);
