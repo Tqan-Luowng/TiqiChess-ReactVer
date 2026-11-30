@@ -1,0 +1,335 @@
+openapi: 3.1.0
+info:
+  title: TiqiChess Serverless API
+  version: 1.0.0
+  description: >-
+    Stateless Node.js MVCS serverless API for TiqiChess gameplay, Stockfish bot moves,
+    Chess.com-style live move evaluation, What-If Sandbox MultiPV-3 analysis, and full-game CAPS2 review.
+servers:
+  - url: /api
+    description: Default serverless API base path
+paths:
+  /health:
+    get:
+      summary: Check chess engine and serverless API readiness
+      operationId: getHealth
+      responses:
+        '200':
+          description: Health status
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /bots:
+    get:
+      summary: List available classic and upgraded bot levels
+      operationId: listBots
+      responses:
+        '200':
+          description: Bot catalog grouped by classic and upgraded modes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotsResponse'
+  /match/bot-move:
+    post:
+      summary: Compute the next legal move for the selected BotLevel
+      operationId: computeBotMove
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BotMoveRequest'
+      responses:
+        '200':
+          description: Selected bot move
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BotMoveResponse'
+        '400':
+          description: Invalid request or no legal moves
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /match/offer-draw:
+    post:
+      summary: Evaluate player draw offer against bot (>= 60 plies and |eval| <= 50 cp)
+      operationId: offerDraw
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OfferDrawRequest'
+      responses:
+        '200':
+          description: Draw offer decision
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OfferDrawResponse'
+  /analysis/live-move:
+    post:
+      summary: Classify a just-played move (Chess.com V2)
+      operationId: evaluateLiveMove
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LiveMoveRequest'
+      responses:
+        '200':
+          description: Live move verdict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LiveMoveResponse'
+  /analysis/sandbox:
+    post:
+      summary: Run MultiPV-3 Stockfish analysis for What-If Sandbox or Review ply
+      operationId: analyzeSandbox
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SandboxAnalysisRequest'
+      responses:
+        '200':
+          description: Sandbox MultiPV-3 analysis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SandboxAnalysisResponse'
+  /analysis/review:
+    post:
+      summary: Run full-game CAPS2 and Classification V2 review
+      operationId: analyzeFullReview
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FullReviewRequest'
+      responses:
+        '200':
+          description: Complete game analysis result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FullReviewResponse'
+
+components:
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error, code]
+      properties:
+        error: { type: string }
+        code: { type: string }
+    HealthResponse:
+      type: object
+      required: [status, stockfishAvailable, engineName, message]
+      properties:
+        status: { type: string, enum: [ok, degraded] }
+        stockfishAvailable: { type: boolean }
+        engineName: { type: string }
+        message: { type: string }
+    BotLevelDto:
+      type: object
+      required: [levelId, name, group, approxElo, description, iconPiece, moveTimeMs, depthLimit]
+      properties:
+        levelId: { type: integer }
+        name: { type: string }
+        group: { type: string, enum: [CLASSIC, UPGRADED, FALLBACK] }
+        approxElo: { type: integer }
+        description: { type: string }
+        iconPiece: { type: string, enum: [p, n, b, r, q, k] }
+        moveTimeMs: { type: integer }
+        depthLimit: { type: integer }
+        tier: { type: integer }
+    BotsResponse:
+      type: object
+      required: [bots, stockfishAvailable]
+      properties:
+        stockfishAvailable: { type: boolean }
+        bots:
+          type: array
+          items:
+            $ref: '#/components/schemas/BotLevelDto'
+    BotMoveRequest:
+      type: object
+      required: [fen, startFen, movesUci, botLevelId]
+      properties:
+        fen: { type: string }
+        startFen: { type: string }
+        movesUci:
+          type: array
+          items: { type: string }
+        botLevelId: { type: integer }
+    BotMoveResponse:
+      type: object
+      required: [moveUci, san, thinkTimeMs, engineMode]
+      properties:
+        moveUci: { type: string }
+        san: { type: string }
+        thinkTimeMs: { type: integer }
+        engineMode: { type: string, enum: [stockfish-classic, stockfish-upgraded, heuristic-fallback] }
+    OfferDrawRequest:
+      type: object
+      required: [fen, movesCount]
+      properties:
+        fen: { type: string }
+        movesCount: { type: integer }
+    OfferDrawResponse:
+      type: object
+      required: [accepted, cpWhite, reason]
+      properties:
+        accepted: { type: boolean }
+        cpWhite: { type: integer }
+        reason: { type: string }
+    MoveClassificationCode:
+      type: string
+      enum: [BRILLIANT, GREAT, BEST, EXCELLENT, GOOD, BOOK, FORCED, INACCURACY, MISTAKE, MISS, BLUNDER]
+    LiveMoveRequest:
+      type: object
+      required: [fenBefore, fenAfter, moveUci, san, ply, legalMovesCountBefore, stillInOpeningTheory]
+      properties:
+        fenBefore: { type: string }
+        fenAfter: { type: string }
+        moveUci: { type: string }
+        san: { type: string }
+        ply: { type: integer }
+        legalMovesCountBefore: { type: integer }
+        stillInOpeningTheory: { type: boolean }
+        isMate: { type: boolean }
+        prevOpponentClassification:
+          oneOf:
+            - $ref: '#/components/schemas/MoveClassificationCode'
+            - type: 'null'
+    LiveMoveResponse:
+      type: object
+      required: [classification, symbol, vietnameseLabel, badgeColorHex, bestMoveUci, bestMoveSan, feedbackLine]
+      properties:
+        classification: { $ref: '#/components/schemas/MoveClassificationCode' }
+        symbol: { type: string }
+        vietnameseLabel: { type: string }
+        badgeColorHex: { type: string }
+        bestMoveUci: { type: string }
+        bestMoveSan: { type: string }
+        openingName: { type: [string, 'null'] }
+        feedbackLine: { type: string }
+    SandboxStepInput:
+      type: object
+      required: [uci, san, mover, fenBefore, fenAfter, legalMovesBefore]
+      properties:
+        uci: { type: string }
+        san: { type: string }
+        mover: { type: string, enum: [w, b] }
+        fenBefore: { type: string }
+        fenAfter: { type: string }
+        legalMovesBefore: { type: integer }
+    SandboxAnalysisRequest:
+      type: object
+      required: [targetFen]
+      properties:
+        targetFen: { type: string }
+        lastStep:
+          oneOf:
+            - $ref: '#/components/schemas/SandboxStepInput'
+            - type: 'null'
+    PvLineDto:
+      type: object
+      required: [rank, whiteCp, evalBadge, firstMoveUci, firstMoveSan, firstFrom, firstTo, uciMoves, sanMoves, formattedLine]
+      properties:
+        rank: { type: integer }
+        whiteCp: { type: integer }
+        whiteMateIn: { type: [integer, 'null'] }
+        evalBadge: { type: string }
+        firstMoveUci: { type: string }
+        firstMoveSan: { type: string }
+        firstFrom: { type: string }
+        firstTo: { type: string }
+        uciMoves:
+          type: array
+          items: { type: string }
+        sanMoves:
+          type: array
+          items: { type: string }
+        formattedLine: { type: string }
+    SandboxAnalysisResponse:
+      type: object
+      required: [targetFen, sideToMove, whiteCp, evalBadge, whiteWinPct, verdictTitle, tacticalSummary, detailNote, lines, engineAvailable]
+      properties:
+        targetFen: { type: string }
+        sideToMove: { type: string, enum: [w, b] }
+        whiteCp: { type: integer }
+        whiteMateIn: { type: [integer, 'null'] }
+        evalBadge: { type: string }
+        whiteWinPct: { type: number }
+        testedMoveClass:
+          oneOf:
+            - $ref: '#/components/schemas/MoveClassificationCode'
+            - type: 'null'
+        verdictTitle: { type: string }
+        tacticalSummary: { type: string }
+        detailNote: { type: string }
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/PvLineDto'
+        engineAvailable: { type: boolean }
+    FullReviewMoveInput:
+      type: object
+      required: [ply, uci, san, fenBefore, fenAfter, legalMovesCountBefore, isMate]
+      properties:
+        ply: { type: integer }
+        uci: { type: string }
+        san: { type: string }
+        fenBefore: { type: string }
+        fenAfter: { type: string }
+        legalMovesCountBefore: { type: integer }
+        isMate: { type: boolean }
+    FullReviewRequest:
+      type: object
+      required: [startFen, moves]
+      properties:
+        startFen: { type: string }
+        moves:
+          type: array
+          items:
+            $ref: '#/components/schemas/FullReviewMoveInput'
+    AnalyzedMoveDto:
+      type: object
+      required: [ply, evalBeforeWhiteCp, evalAfterWhiteCp, winPctLoss, moveAccuracy, classification]
+      properties:
+        ply: { type: integer }
+        evalBeforeWhiteCp: { type: integer }
+        evalAfterWhiteCp: { type: integer }
+        whiteMateInAfter: { type: [integer, 'null'] }
+        bestMoveUci: { type: [string, 'null'] }
+        winPctLoss: { type: number }
+        moveAccuracy: { type: number }
+        classification: { $ref: '#/components/schemas/MoveClassificationCode' }
+    FullReviewResponse:
+      type: object
+      required: [openingName, whiteAccuracy, blackAccuracy, whiteCounts, blackCounts, analyzedMoves, engineAvailable]
+      properties:
+        openingName: { type: [string, 'null'] }
+        whiteAccuracy: { type: number }
+        blackAccuracy: { type: number }
+        whiteCounts:
+          type: object
+          additionalProperties: { type: integer }
+        blackCounts:
+          type: object
+          additionalProperties: { type: integer }
+        analyzedMoves:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnalyzedMoveDto'
+        engineAvailable: { type: boolean }
